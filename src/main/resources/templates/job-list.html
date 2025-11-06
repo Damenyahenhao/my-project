@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT岗位求职记录系统</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .student-info {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .add-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .add-btn:hover {
+            background-color: #45a049;
+        }
+        .search-form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .search-form input {
+            padding: 8px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .search-btn {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .action-btn {
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .edit-btn {
+            background-color: #ff9800;
+            color: white;
+        }
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+        }
+        .no-data {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IT岗位求职记录系统</h1>
+        <div class="student-info" th:text="'学号姓名：' + ${studentInfo}"></div>
+        
+        <a href="/jobs/add" class="add-btn">添加岗位</a>
+        
+        <div class="search-form">
+            <form action="/jobs/search" method="get">
+                <input type="text" name="companyName" placeholder="按企业名称搜索" th:value="${companyName}">
+                <input type="text" name="jobName" placeholder="按岗位名称搜索" th:value="${jobName}">
+                <input type="text" name="location" placeholder="按工作地点搜索" th:value="${location}">
+                <button type="submit" class="search-btn">搜索</button>
+            </form>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>企业名称</th>
+                    <th>岗位名称</th>
+                    <th>薪资</th>
+                    <th>工作地点</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="job : ${jobs}">
+                    <td th:text="${job.id}"></td>
+                    <td th:text="${job.companyName}"></td>
+                    <td th:text="${job.jobName}"></td>
+                    <td th:text="${job.salary}"></td>
+                    <td th:text="${job.location}"></td>
+                    <td th:text="${job.createTime}"></td>
+                    <td>
+                        <a th:href="@{/jobs/edit/{id}(id=${job.id})}" class="action-btn edit-btn">编辑</a>
+                        <a th:href="@{/jobs/delete/{id}(id=${job.id})}" class="action-btn delete-btn" onclick="return confirm('确定要删除这个岗位吗？')">删除</a>
+                    </td>
+                </tr>
+                <tr th:if="${jobs.empty}">
+                    <td colspan="7" class="no-data">暂无岗位数据</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

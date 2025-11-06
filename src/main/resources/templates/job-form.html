@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT岗位求职记录系统 - 添加/编辑岗位</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .student-info {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .btn-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        .cancel-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .cancel-btn:hover {
+            background-color: #da190b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${job.id} ? '编辑岗位' : '添加岗位'">添加岗位</h1>
+        <div class="student-info" th:text="'学号姓名：' + ${studentInfo}"></div>
+        
+        <form th:action="@{/jobs/save}" th:object="${job}" method="post">
+            <input type="hidden" th:field="*{id}">
+            
+            <div class="form-group">
+                <label for="companyName">企业名称</label>
+                <input type="text" id="companyName" th:field="*{companyName}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="jobName">岗位名称</label>
+                <input type="text" id="jobName" th:field="*{jobName}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="salary">薪资</label>
+                <input type="text" id="salary" th:field="*{salary}" placeholder="例如：15000" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="location">工作地点</label>
+                <input type="text" id="location" th:field="*{location}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">岗位描述</label>
+                <textarea id="description" th:field="*{description}"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="requirements">具体要求</label>
+                <textarea id="requirements" th:field="*{requirements}" required></textarea>
+            </div>
+            
+            <div class="btn-group">
+                <button type="submit" class="submit-btn">保存</button>
+                <a th:href="@{/jobs}" class="cancel-btn">取消</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
